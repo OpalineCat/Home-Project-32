@@ -1,0 +1,53 @@
+<html>
+    <head>
+        <title>
+
+        </title>
+    </head>
+    <body>
+        <center>
+            <h1>
+World Amazon Prime Day!
+            </h1>
+        </center>
+        <p>
+            Sometimes, Christmas does come in July. At least holiday season sales do. With its annual Prime Day, Amazon — the seventh largest retailer in the world — has marked out the middle of the year as its own, personal, mega-shopping holiday. This year, it’s from July 12 to 13
+        </p>
+        <img src="https://nationaltoday.com/wp-content/uploads/2020/07/amazon-prime-day.jpg.webp" alt="img">
+        <h2>Create a to do list of what you want to buy from amazon today!</h2>
+
+         <p>List down whatever you want by writing it into the text box down, then click the button.</p>
+        <h3>Add to your to do list here.</h3>
+        <form id="myForm">
+            <input id="myInput" type="text">
+            <button> Add </button>
+        </form>
+        <h3>To do list.</h3>
+        <ul id="myItem"></ul>
+        <script>
+            var myForm = document.getElementById("myForm");
+            var myInput = document.getElementById("myInput");
+            var myItem = document.getElementById("myItem");
+
+            myForm.addEventListener("submit",
+                function(event){
+                    event.preventDefault()
+                    createItem(myInput.value)
+                }
+            )
+
+            function createItem(inputItems){
+                var items = `<li>${inputItems}
+                    <button onclick= "deleteElement(this)">Delete</button> </li>`
+                    myItem.insertAdjacentHTML("beforeend", items)
+                    myInput.value = ""
+                    myInput.focus()
+
+            } 
+
+            function deleteElement(ElementToDelete){
+                ElementToDelete.parentElement.remove()
+            }
+        </script>
+    </body>
+</html>
